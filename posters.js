@@ -4,5 +4,5 @@
 //    and the file name. Order doesn't matter: newest date is shown first.
 
 const posters = [
-  { title: "Untitled 01", date: "2026-12-16", file: "poster-01.jpg" },
+  { title: "System", date: "2026-12-16", file: "1-system.jpg" },
 ];

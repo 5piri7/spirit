@@ -14,6 +14,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 header{padding:64px clamp(20px,5vw,64px) 56px;font-size:28px;text-align:center;color:var(--mute)}
 header b{color:var(--fg);font-weight:500}
+header a{color:inherit;text-decoration:none;transition:opacity .3s}
+header a:hover{opacity:.6}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(200px,17vw)),1fr));gap:clamp(40px,5vw,80px) clamp(16px,2vw,32px);padding:0 clamp(20px,5vw,64px) 96px}
 .card{all:unset;cursor:zoom-in;display:block;width:68%;justify-self:center}
 .card:focus-visible .art{outline:2px solid var(--fg);outline-offset:4px}
@@ -32,8 +34,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(200
 </style>
 </head>
 <body>
-<header><b>5piri7</b></header>
-<main id="grid"></main>
+<header><a href="https://instagram.com/5piri7" target="_blank" rel="noopener"><b>5piri7</b></a></header><main id="grid"></main>
 <div id="box" role="dialog" aria-modal="true" aria-label="Poster"><img alt=""><p></p></div>
 <script src="posters.js"></script>
 <script>

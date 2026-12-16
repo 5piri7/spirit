@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5piri7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e0f;--fg:#e9e9e6;--mute:#77777a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+header{padding:64px clamp(20px,5vw,64px) 56px;font-size:28px;text-align:center;color:var(--mute)}
+header b{color:var(--fg);font-weight:500}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(200px,17vw)),1fr));gap:clamp(40px,5vw,80px) clamp(16px,2vw,32px);padding:0 clamp(20px,5vw,64px) 96px}
+.card{all:unset;cursor:zoom-in;display:block;width:68%;justify-self:center}
+.card:focus-visible .art{outline:2px solid var(--fg);outline-offset:4px}
+.art{aspect-ratio:2/3;overflow:hidden;background:#1a1a1c;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;box-shadow:0 0 0 rgba(0,0,0,0)}
+.art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card time{display:block;margin-top:6px;font-size:12px;color:var(--mute);text-align:center}
+.card h2{margin:16px 0 0;font-size:14px;font-weight:400;color:#f4f4f1;text-align:center}
+.card:hover .art,.card:focus-visible .art{transform:translateY(-8px);box-shadow:0 24px 48px rgba(0,0,0,.6)}
+.card:hover img{transform:scale(1.05)}
+#box{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(8,8,9,.94);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out}
+#box.on{opacity:1;visibility:visible}
+#box img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#box.on img{transform:scale(1)}
+#box p{margin:0;font-size:14px;color:#f4f4f1}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><b>5piri7</b></header>
+<main id="grid"></main>
+<div id="box" role="dialog" aria-modal="true" aria-label="Poster"><img alt=""><p></p></div>
+<script src="posters.js"></script>
+<script>
+const grid=document.getElementById('grid'),box=document.getElementById('box'),bi=box.querySelector('img'),bp=box.querySelector('p');
+const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+[...posters].sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>{ // newest first
+  const src='assets/'+p.file;
+  const b=document.createElement('button');b.className='card';b.type='button';
+  b.innerHTML='<div class="art"><img alt="" loading="lazy"></div><h2></h2><time></time>';
+  const img=b.querySelector('img');img.src=src;img.alt=p.title;
+  b.querySelector('h2').textContent=p.title;
+  const t=b.querySelector('time');t.dateTime=p.date;t.textContent=fmt.format(new Date(p.date));
+  b.onclick=()=>{bi.src=src;bi.alt=p.title;bp.textContent=p.title;box.classList.add('on')};
+  grid.appendChild(b);
+});
+box.onclick=()=>box.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('on')});
+</script>
+</body>
+</html>
